@@ -50,7 +50,7 @@ export default async function Comparator({ q, title, lead }: { q: Query; title: 
           )}
           <Offers loans={loans} q={q} />
           <p className="fine">
-            Wyliczenia pochodzą z tabel banków udostępnianych przez System Partnerski Bankier.pl i mają charakter
+            Wyliczenia pochodzą z aktualnych tabel banków i mają charakter
             informacyjny. Ostateczne warunki zależą od oceny zdolności kredytowej przez bank.
           </p>
         </div>

@@ -145,7 +145,7 @@ export default async function MortgageComparator({ q, title, lead }: { q: MQuery
           )}
           <List items={items} q={q} />
           <p className="fine">
-            Wyliczenia pochodzą z tabel banków udostępnianych przez System Partnerski Bankier.pl. Rata przy zmiennym
+            Wyliczenia pochodzą z aktualnych tabel banków. Rata przy zmiennym
             oprocentowaniu zmienia się razem ze stawką referencyjną (np. WIBOR). Ostateczne warunki zależą od oceny zdolności
             kredytowej i wyceny nieruchomości.
           </p>

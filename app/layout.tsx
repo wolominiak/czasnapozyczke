@@ -58,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
             <div>
               <p>
-                Dane o produktach pochodzą z System Partnerski Bankier.pl i są odświeżane automatycznie. Część linków
+                Dane o produktach pochodzą od banków i partnerów finansowych i są odświeżane automatycznie. Część linków
                 to linki partnerskie - jeśli złożysz przez nie wniosek, możemy otrzymać wynagrodzenie. Nie wpływa to
                 na warunki kredytu ani na kolejność ofert.
               </p>
