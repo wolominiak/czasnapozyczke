@@ -1,0 +1,76 @@
+import type { Metadata, Viewport } from "next";
+import Link from "next/link";
+import "@fontsource-variable/schibsted-grotesk";
+import "./globals.css";
+
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://czasnapozyczke.pl";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
+  title: {
+    default: "Porównywarka pożyczek i kredytów gotówkowych | CzasNaPozyczke.pl",
+    template: "%s | CzasNaPozyczke.pl",
+  },
+  description:
+    "Porównaj pożyczki i kredyty gotówkowe w bankach. Wpisz kwotę i okres, a zobaczysz ratę, RRSO i całkowity koszt każdej oferty.",
+  openGraph: { siteName: "CzasNaPozyczke.pl", locale: "pl_PL", type: "website" },
+};
+
+export const viewport: Viewport = { themeColor: "#0d3b2c" };
+
+function Logo() {
+  return (
+    <Link href="/" className="logo" aria-label="CzasNaPozyczke.pl - strona główna">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden>
+        <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" strokeWidth="3" />
+        <path d="M16 8v8l6 4" fill="none" stroke="var(--sand)" strokeWidth="3" strokeLinecap="round" />
+      </svg>
+      <span>
+        czasna<b>pozyczke</b>
+      </span>
+    </Link>
+  );
+}
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="pl">
+      <body>
+        <header className="top">
+          <div className="wrap">
+            <Logo />
+            <nav>
+              <Link href="/#oferty">Oferty</Link>
+              <Link href="/#jak-wybrac">Jak wybrać</Link>
+              <Link href="/#pytania">Pytania</Link>
+            </nav>
+          </div>
+        </header>
+        {children}
+        <footer>
+          <div className="wrap foot-grid">
+            <div>
+              <Logo />
+              <p>
+                Niezależna porównywarka kredytów gotówkowych i konsolidacyjnych. Nie udzielamy kredytów i nie
+                pośredniczymy w ich udzielaniu - pokazujemy oferty banków, a wniosek składasz bezpośrednio u nich.
+              </p>
+            </div>
+            <div>
+              <p>
+                Dane o produktach pochodzą z System Partnerski Bankier.pl i są odświeżane automatycznie. Część linków
+                to linki partnerskie - jeśli złożysz przez nie wniosek, możemy otrzymać wynagrodzenie. Nie wpływa to
+                na warunki kredytu ani na kolejność ofert.
+              </p>
+              <p>
+                Przed podpisaniem umowy zapoznaj się z formularzem informacyjnym banku. Pożyczaj odpowiedzialnie -
+                rata nie powinna przekraczać kwoty, którą możesz spokojnie odkładać co miesiąc.
+              </p>
+              <p className="copy">© {new Date().getFullYear()} czasnapozyczke.pl</p>
+            </div>
+          </div>
+        </footer>
+      </body>
+    </html>
+  );
+}
