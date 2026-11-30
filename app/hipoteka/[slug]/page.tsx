@@ -5,6 +5,7 @@ import BankLogo from "../../bank-logo";
 import { commissionLabel } from "../../kredyt-hipoteczny/comparator";
 import { getMortgageBySlug, getMortgages, yearsLabel } from "@/lib/mortgage";
 import { mSearch, parseMQuery } from "@/lib/mortgage-query";
+import { bankKey } from "@/lib/banks";
 import type { SP } from "@/lib/query";
 import { pct, zl } from "@/lib/sp";
 
@@ -40,7 +41,7 @@ export default async function MortgageDetail({ params, searchParams }: Props) {
     <main className="detail">
       <div className="wrap">
         <nav className="crumbs">
-          <Link href={`/kredyt-hipoteczny?${s}`}>Kredyty hipoteczne</Link> / <span>{m.bank}</span>
+          <Link href={`/kredyt-hipoteczny?${s}`}>Kredyty hipoteczne</Link> / <Link href={`/bank/${bankKey(m.bank)}`}>{m.bank}</Link>
         </nav>
         {!exact && (
           <p className="note">

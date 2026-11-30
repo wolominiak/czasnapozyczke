@@ -2,6 +2,7 @@ import Link from "next/link";
 import BankLogo from "./bank-logo";
 import { pct, typeLabel, zl, type Loan, type Query } from "@/lib/sp";
 import { toSearch } from "@/lib/query";
+import { bankKey } from "@/lib/banks";
 
 export default function Offers({ loans, q }: { loans: Loan[]; q: Query }) {
   if (!loans.length) {
@@ -32,7 +33,7 @@ export default function Offers({ loans, q }: { loans: Loan[]; q: Query }) {
                   <strong>{l.name}</strong>
                 </Link>
                 <span>
-                  {l.bank} · {typeLabel(l.type)}
+                  <Link href={`/bank/${bankKey(l.bank)}`} className="bank-link">{l.bank}</Link> · {typeLabel(l.type)}
                 </span>
                 {tags.length > 0 && (
                   <span className="tags">

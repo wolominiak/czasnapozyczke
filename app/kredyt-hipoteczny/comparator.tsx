@@ -4,6 +4,7 @@ import MortgageFilters from "./filters";
 import { getMortgages, propertyValue, yearsLabel, type Mortgage, type MQuery } from "@/lib/mortgage";
 import { mSearch } from "@/lib/mortgage-query";
 import { pct, zl } from "@/lib/sp";
+import { bankKey } from "@/lib/banks";
 
 export function commissionLabel(m: Mortgage): string {
   if (!m.commissionMin && !m.commissionMax) return "0%";
@@ -39,7 +40,7 @@ function List({ items, q }: { items: Mortgage[]; q: MQuery }) {
                 <Link href={`/hipoteka/${m.slug}?${s}`}>
                   <strong>{m.name}</strong>
                 </Link>
-                <span>{m.bank}</span>
+                <Link href={`/bank/${bankKey(m.bank)}`} className="bank-link">{m.bank}</Link>
                 {tags.length > 0 && (
                   <span className="tags">
                     {tags.map((t) => (

@@ -273,6 +273,30 @@ h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.1; }
 .rep { margin-top: 36px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-md); padding: 22px 24px; }
 .rep p { margin: 0; color: var(--muted); font-size: 14.5px; }
 
+/* ---------- strony banków ---------- */
+.bank-link { color: inherit; text-decoration: none; }
+.bank-link:hover { text-decoration: underline; text-underline-offset: 3px; color: var(--pine); }
+.bank-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 34px; }
+.bank-stats div { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-md); padding: 16px 18px; }
+.bank-stats span { display: block; font-size: 13px; color: var(--muted); }
+.bank-stats strong { font-size: 24px; color: var(--pine); letter-spacing: -0.02em; }
+.bank-sec { margin-bottom: 34px; }
+.bank-sec h2 { font-size: 24px; color: var(--pine); margin: 0 0 14px; }
+.bank-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.bank-list li { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-md); padding: 18px 20px; display: grid; grid-template-columns: minmax(220px, 1.2fr) 2fr auto; gap: 18px; align-items: center; }
+.bank-row-name { display: grid; gap: 3px; }
+.bank-row-name a { text-decoration: none; }
+.bank-row-name a:hover strong { text-decoration: underline; }
+.bank-row-name strong { font-size: 17px; }
+.bank-row-name span { font-size: 13.5px; color: var(--muted); }
+.bank-row-nums { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 14px; margin: 0; }
+.bank-row-nums dt { font-size: 12.5px; color: var(--muted); }
+.bank-row-nums dd { margin: 0; font-weight: 700; font-size: 17px; }
+.bank-row-cta { display: grid; justify-items: center; gap: 4px; }
+.bank-about { margin-top: 10px; }
+.bank-others { padding: 40px 0 0; }
+.bank-card .offer-logo, .bank-card .logo-fallback { margin-bottom: 6px; }
+
 /* ---------- blog ---------- */
 .blog-head { background: linear-gradient(180deg, var(--sky) 0%, var(--paper) 100%); border-bottom: 1px solid var(--line); padding: 50px 0 40px; }
 .blog-head .kicker { color: var(--pine-2); }
@@ -349,7 +373,15 @@ footer p { margin: 0 0 12px; max-width: 70ch; }
   .post-side { position: static; }
   .post-grid { grid-template-columns: 1fr 1fr; }
 }
+@media (max-width: 980px) {
+  .bank-stats { grid-template-columns: 1fr 1fr; }
+  .bank-list li { grid-template-columns: 1fr; }
+  .bank-row-cta { grid-template-columns: 1fr auto; align-items: center; justify-items: stretch; }
+  .bank-row-cta .btn { text-align: center; }
+}
 @media (max-width: 600px) {
+  .bank-row-nums { grid-template-columns: 1fr 1fr; }
+  .bank-row-nums div:nth-child(2) { grid-column: 1 / -1; order: -1; }
   .post-grid { grid-template-columns: 1fr; }
   .prose { padding: 22px 18px; font-size: 17px; }
   .post-feature { padding: 22px; }

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import BankLogo from "../../bank-logo";
 import { getLoanBySlug, getLoans, monthsLabel, pct, periodLabel, typeLabel, zl } from "@/lib/sp";
+import { bankKey } from "@/lib/banks";
 import { parseQuery, toSearch, type SP } from "@/lib/query";
 
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<SP> };
@@ -38,7 +39,7 @@ export default async function LoanPage({ params, searchParams }: Props) {
     <main className="detail">
       <div className="wrap">
         <nav className="crumbs">
-          <Link href={`/?${s}`}>Porównywarka</Link> / <span>{l.bank}</span>
+          <Link href={`/?${s}`}>Porównywarka</Link> / <Link href={`/bank/${bankKey(l.bank)}`}>{l.bank}</Link>
         </nav>
 
         {!exact && (

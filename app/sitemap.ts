@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getPosts } from "@/lib/blog";
+import { getBanks } from "@/lib/banks";
 import { getMortgages, M_DEFAULT, mPresetSlug, mSeoPresets } from "@/lib/mortgage";
 import { DEFAULT_AMOUNT, DEFAULT_PERIOD, getLoans, presetSlug, seoPresets } from "@/lib/sp";
 
@@ -22,6 +23,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "yearly" as const,
       priority: 0.3,
     })),
+    { url: `${SITE}/banki`, changeFrequency: "daily" as const, priority: 0.8 },
+    ...(await getBanks()).map((b) => ({ url: `${SITE}/bank/${b.slug}`, changeFrequency: "daily" as const, priority: 0.85 })),
     { url: `${SITE}/blog`, changeFrequency: "weekly" as const, priority: 0.8 },
     ...getPosts().map((p) => ({ url: `${SITE}/blog/${p.slug}`, changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${SITE}/kredyt-hipoteczny`, changeFrequency: "daily" as const, priority: 0.95 },
