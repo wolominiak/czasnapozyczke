@@ -325,6 +325,11 @@ footer .logo { color: var(--paper); margin-bottom: 14px; }
 .foot-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; }
 footer p { margin: 0 0 12px; max-width: 70ch; }
 .copy { color: #6f7c92; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 18px 0 14px; }
+.foot-links a { color: #d3dbe8; text-decoration: none; font-weight: 500; }
+.foot-links a:hover { color: #fff; text-decoration: underline; }
+.legal { max-width: 760px; }
+.contact-mail { font-size: 24px; font-weight: 800; }
 
 .nf { padding: 90px 0; text-align: center; }
 

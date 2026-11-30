@@ -17,6 +17,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily" as const,
       priority: 0.8,
     })),
+    ...["o-nas", "jak-tworzymy-ranking", "kontakt", "regulamin", "polityka-prywatnosci"].map((p) => ({
+      url: `${SITE}/${p}`,
+      changeFrequency: "yearly" as const,
+      priority: 0.3,
+    })),
     { url: `${SITE}/blog`, changeFrequency: "weekly" as const, priority: 0.8 },
     ...getPosts().map((p) => ({ url: `${SITE}/blog/${p.slug}`, changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${SITE}/kredyt-hipoteczny`, changeFrequency: "daily" as const, priority: 0.95 },

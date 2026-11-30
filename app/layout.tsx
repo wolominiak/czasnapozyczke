@@ -68,6 +68,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 Przed podpisaniem umowy zapoznaj się z formularzem informacyjnym banku. Pożyczaj odpowiedzialnie -
                 rata nie powinna przekraczać kwoty, którą możesz spokojnie odkładać co miesiąc.
               </p>
+              <nav className="foot-links">
+                <Link href="/o-nas">O nas</Link>
+                <Link href="/jak-tworzymy-ranking">Jak tworzymy ranking</Link>
+                <Link href="/blog">Poradnik</Link>
+                <Link href="/kontakt">Kontakt</Link>
+                <Link href="/regulamin">Regulamin</Link>
+                <Link href="/polityka-prywatnosci">Polityka prywatności</Link>
+              </nav>
               <p className="copy">© {new Date().getFullYear()} czasnapozyczke.pl</p>
             </div>
           </div>
