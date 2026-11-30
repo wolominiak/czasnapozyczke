@@ -82,6 +82,9 @@ export default function Guide() {
                 <Link href={`/pozyczka/${presetSlug(a, p)}`}>{label}</Link>
               </li>
             ))}
+            <li>
+              <Link href="/kredyt-hipoteczny">Kredyt hipoteczny - porównanie</Link>
+            </li>
           </ul>
         </div>
       </section>

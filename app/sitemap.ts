@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getMortgages, M_DEFAULT, mPresetSlug, mSeoPresets } from "@/lib/mortgage";
 import { DEFAULT_AMOUNT, DEFAULT_PERIOD, getLoans, presetSlug, seoPresets } from "@/lib/sp";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://czasnapozyczke.pl";
@@ -7,6 +8,7 @@ export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const loans = await getLoans({ amount: DEFAULT_AMOUNT, period: DEFAULT_PERIOD });
+  const mortgages = await getMortgages({ amount: M_DEFAULT.amount, years: M_DEFAULT.years, own: M_DEFAULT.own });
   return [
     { url: `${SITE}/`, changeFrequency: "daily", priority: 1 },
     ...seoPresets().map((p) => ({
@@ -14,6 +16,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily" as const,
       priority: 0.8,
     })),
+    { url: `${SITE}/kredyt-hipoteczny`, changeFrequency: "daily" as const, priority: 0.95 },
+    ...mSeoPresets().map((p) => ({
+      url: `${SITE}/kredyt-hipoteczny/${mPresetSlug(p.amount, p.years)}`,
+      changeFrequency: "daily" as const,
+      priority: 0.8,
+    })),
+    ...mortgages.map((m) => ({ url: `${SITE}/hipoteka/${m.slug}`, changeFrequency: "weekly" as const, priority: 0.7 })),
     ...loans.map((l) => ({ url: `${SITE}/kredyt/${l.slug}`, changeFrequency: "weekly" as const, priority: 0.7 })),
   ];
 }

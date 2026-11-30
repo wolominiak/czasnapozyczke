@@ -49,6 +49,8 @@ h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.1; }
 .logo b { font-weight: 800; }
 .top nav a { text-decoration: none; margin-left: 26px; font-size: 15px; color: #cfe0d7; }
 .top nav a:hover { color: #fff; }
+.top nav .sm { display: none; }
+.top nav a { white-space: nowrap; }
 
 /* ---------- hero ---------- */
 .hero { background: var(--pine); color: var(--paper); padding: 46px 0 64px; position: relative; overflow: hidden; }
@@ -119,6 +121,17 @@ h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.1; }
 .calc-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line-2); font-size: 14.5px; font-weight: 500; }
 .calc-go { text-decoration: none; background: var(--signal); color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 700; white-space: nowrap; }
 .calc-go:hover { background: var(--signal-2); }
+
+.periods.six { grid-template-columns: repeat(6, 1fr); }
+.calc-hint { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+.calc-hint b { color: var(--ink); }
+.offer-flags li.info { color: var(--muted); }
+.offer-flags li.info::before { display: none; }
+.plain { margin: 0 0 30px; padding-left: 18px; }
+.plain li { margin-bottom: 4px; }
+.ok { color: var(--ok); font-weight: 600; margin: 0 0 30px; }
+.rep + .rep { margin-top: 16px; }
+.rep p + p { margin-top: 10px; }
 
 /* ---------- wyniki ---------- */
 .results { padding: 44px 0 60px; scroll-margin-top: 10px; }
@@ -259,7 +272,10 @@ footer p { margin: 0 0 12px; max-width: 70ch; }
 }
 @media (max-width: 600px) {
   body { font-size: 16px; }
-  .top nav a:not(:first-child) { display: none; }
+  .top nav a:last-child { display: none; }
+  .top nav a { margin-left: 16px; }
+  .top nav .lg { display: none; }
+  .top nav .sm { display: inline; }
   .hero .lead { font-size: 16px; margin: 14px 0 0; }
   .hero h1 { font-size: 34px; }
   .calc-label { flex-wrap: wrap; }
@@ -267,6 +283,7 @@ footer p { margin: 0 0 12px; max-width: 70ch; }
   .calc { padding: 20px 16px 16px; border-radius: var(--r-md); }
   .calc-input input { font-size: 28px; }
   .periods { grid-template-columns: repeat(4, 1fr); }
+  .periods.six { grid-template-columns: repeat(3, 1fr); }
   .sort { margin-left: 0; }
   .offer { padding: 16px; }
   .offer.first { padding: 15px; }

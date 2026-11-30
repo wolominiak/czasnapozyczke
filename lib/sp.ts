@@ -118,11 +118,12 @@ export function slugify(s: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-function normalize(raw: RawLoan, q: Query): Loan {
+function normalize(raw: RawLoan, q: Query, forced?: LoanType): Loan {
   const amount = num(raw.amount) || q.amount;
   const period = num(raw.period) || q.period;
   const total = num(raw.total_amount);
-  const type: LoanType = raw.product_type === "kredyt_konsolidacyjny" ? "konsolidacyjny" : "gotowkowy";
+  const type: LoanType =
+    forced ?? (raw.product_type === "kredyt_konsolidacyjny" ? "konsolidacyjny" : "gotowkowy");
   return {
     id: raw.product_id,
     slug: slugify(`${raw.bank_name} ${raw.product_name}`),
@@ -154,8 +155,8 @@ function normalize(raw: RawLoan, q: Query): Loan {
   };
 }
 
-async function fetchRaw(token: string, amount: number, period: number): Promise<RawLoan[]> {
-  const url = `${API_URL}?amount=${amount}&period=${period}`;
+export async function fetchRaw<T = RawLoan>(token: string, query: string): Promise<T[]> {
+  const url = `${API_URL}?${query}`;
   try {
     const res = await fetch(url, {
       headers: { "X-Auth-Token": token, Accept: "application/json" },
@@ -166,7 +167,7 @@ async function fetchRaw(token: string, amount: number, period: number): Promise<
       return [];
     }
     const data = await res.json();
-    return Array.isArray(data) ? (data as RawLoan[]) : [];
+    return Array.isArray(data) ? (data as T[]) : [];
   } catch (e) {
     console.error("System Partnerski API fetch failed", e);
     return [];
@@ -183,20 +184,27 @@ export function clampPeriod(n: number): number {
   return Math.min(120, Math.max(3, Math.round(n)));
 }
 
-// Pobiera oferty dla podanej kwoty i okresu. Tokeny: SP_TOKEN_KREDYTY (gotówkowe, a często też konsolidacyjne)
-// oraz opcjonalnie SP_TOKEN_KREDYTY_KONSOLIDACYJNE, jeśli w panelu jest osobny klucz.
+// Pobiera oferty dla podanej kwoty i okresu. Każdy rodzaj ma w panelu osobne API i osobny token:
+// SP_TOKEN_KREDYTY (gotówkowe) i SP_TOKEN_KREDYTY_KONSOLIDACYJNE (konsolidacyjne).
 export async function getLoans(q: Query): Promise<Loan[]> {
   const amount = clampAmount(q.amount);
   const period = clampPeriod(q.period);
-  const tokens = [process.env.SP_TOKEN_KREDYTY, process.env.SP_TOKEN_KREDYTY_KONSOLIDACYJNE].filter(
-    (t): t is string => !!t,
-  );
+  const sources: [string | undefined, LoanType][] = [
+    [process.env.SP_TOKEN_KREDYTY, "gotowkowy"],
+    [process.env.SP_TOKEN_KREDYTY_KONSOLIDACYJNE, "konsolidacyjny"],
+  ];
+  const active = sources.filter((s): s is [string, LoanType] => !!s[0]);
 
-  let raw: RawLoan[] = [];
-  if (tokens.length) {
-    raw = (await Promise.all(tokens.map((t) => fetchRaw(t, amount, period)))).flat();
+  let raw: [RawLoan, LoanType | undefined][] = [];
+  if (active.length) {
+    const qs = `amount=${amount}&period=${period}`;
+    raw = (
+      await Promise.all(
+        active.map(async ([t, type]) => (await fetchRaw(t, qs)).map((r) => [r, type] as [RawLoan, LoanType])),
+      )
+    ).flat();
   } else if (process.env.SP_MOCK === "1") {
-    raw = mockLoans(amount, period);
+    raw = mockLoans(amount, period).map((r) => [r, undefined]);
   } else {
     console.warn("Brak SP_TOKEN_KREDYTY - zwracam pustą listę");
   }
@@ -204,11 +212,11 @@ export async function getLoans(q: Query): Promise<Loan[]> {
   const seen = new Set<string>();
   const slugs = new Set<string>();
   let list: Loan[] = [];
-  for (const r of raw) {
-    const key = `${r.product_type}-${r.product_id}`;
+  for (const [r, forced] of raw) {
+    const l = normalize(r, { ...q, amount, period }, forced);
+    const key = `${l.type}-${r.product_id}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    const l = normalize(r, { ...q, amount, period });
     if (slugs.has(l.slug)) l.slug = `${l.slug}-${l.id}`;
     slugs.add(l.slug);
     list.push(l);
