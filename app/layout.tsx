@@ -42,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <nav>
               <Link href="/">Pożyczki</Link>
               <Link href="/kredyt-hipoteczny"><span className="lg">Kredyt hipoteczny</span><span className="sm">Hipoteka</span></Link>
-              <Link href="/#pytania">Pytania</Link>
+              <Link href="/blog">Poradnik</Link>
             </nav>
           </div>
         </header>
