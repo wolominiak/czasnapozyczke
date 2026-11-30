@@ -51,8 +51,27 @@ h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.1; }
 .logo b { font-weight: 800; }
 .top nav a { text-decoration: none; margin-left: 26px; font-size: 15px; color: var(--muted); font-weight: 500; }
 .top nav a:hover { color: var(--pine); }
-.top nav .sm { display: none; }
 .top nav a { white-space: nowrap; }
+
+/* hamburger */
+.burger { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--paper); cursor: pointer; padding: 0; position: relative; }
+.burger span { position: absolute; left: 12px; width: 18px; height: 2px; border-radius: 2px; background: var(--pine); transition: transform .2s, opacity .2s, top .2s; }
+.burger span:nth-child(1) { top: 15px; }
+.burger span:nth-child(2) { top: 21px; }
+.burger span:nth-child(3) { top: 27px; }
+.burger.is-open span:nth-child(1) { top: 21px; transform: rotate(45deg); }
+.burger.is-open span:nth-child(2) { opacity: 0; }
+.burger.is-open span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+.mmenu { display: none; }
+.mmenu.is-open {
+  display: flex; flex-direction: column; gap: 18px; position: fixed; top: 67px; left: 0; right: 0; bottom: 0; z-index: 19;
+  background: var(--paper); padding: 16px 22px 28px; overflow-y: auto; animation: mm .18s ease-out;
+}
+@keyframes mm { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.mmenu nav { display: grid; }
+.mmenu nav a { display: grid; gap: 2px; text-decoration: none; padding: 16px 4px; border-bottom: 1px solid var(--line-2); }
+.mmenu nav a strong { font-size: 18px; color: var(--pine); }
+.mmenu nav a span { font-size: 14px; color: var(--muted); }
 
 /* ---------- hero ---------- */
 .hero { background: linear-gradient(180deg, var(--sky) 0%, var(--paper) 100%); color: var(--ink); padding: 52px 0 60px; position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
@@ -330,10 +349,8 @@ footer p { margin: 0 0 12px; max-width: 70ch; }
   .prose { padding: 22px 18px; font-size: 17px; }
   .post-feature { padding: 22px; }
   body { font-size: 16px; }
-  .top nav a:last-child { display: none; }
-  .top nav a { margin-left: 16px; }
-  .top nav .lg { display: none; }
-  .top nav .sm { display: inline; }
+  .top nav.desk { display: none; }
+  .burger { display: block; }
   .hero .lead { font-size: 16px; margin: 14px 0 0; }
   .hero h1 { font-size: 34px; }
   .calc-label { flex-wrap: wrap; }
@@ -353,3 +370,5 @@ footer p { margin: 0 0 12px; max-width: 70ch; }
   .sheet-big strong { font-size: 40px; }
   .detail-head { flex-direction: column; align-items: flex-start; }
 }
+
+@media (min-width: 601px) { .mmenu.is-open { display: none; } }

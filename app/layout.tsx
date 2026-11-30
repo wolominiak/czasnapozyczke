@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "@fontsource-variable/schibsted-grotesk";
 import "./globals.css";
+import MobileMenu from "./mobile-menu";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://czasnapozyczke.pl";
 
@@ -39,11 +40,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="top">
           <div className="wrap">
             <Logo />
-            <nav>
+            <nav className="desk">
               <Link href="/">Pożyczki</Link>
-              <Link href="/kredyt-hipoteczny"><span className="lg">Kredyt hipoteczny</span><span className="sm">Hipoteka</span></Link>
+              <Link href="/kredyt-hipoteczny">Kredyt hipoteczny</Link>
               <Link href="/blog">Poradnik</Link>
             </nav>
+            <MobileMenu />
           </div>
         </header>
         {children}
