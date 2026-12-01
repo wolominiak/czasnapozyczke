@@ -8,6 +8,7 @@ const LINKS: [string, string, string][] = [
   ["/", "Pożyczki i kredyty gotówkowe", "Porównaj ratę i całkowity koszt"],
   ["/?typ=konsolidacyjny", "Kredyty konsolidacyjne", "Połącz kilka rat w jedną"],
   ["/kredyt-hipoteczny", "Kredyt hipoteczny", "Rata, marża i RRSO w bankach"],
+  ["/chwilowki", "Chwilówki", "Pierwsza pożyczka nawet za 0 zł"],
   ["/banki", "Banki", "Wszystkie oferty wybranego banku"],
   ["/blog", "Poradnik", "Jak pożyczać mądrze"],
 ];

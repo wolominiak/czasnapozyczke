@@ -39,7 +39,7 @@ export const FAQ: [string, string][] = [
   ],
   [
     "A chwilówki?",
-    "Pożyczki pozabankowe bywają szybsze, ale zwykle są znacznie droższe niż kredyt gotówkowy w banku. Jeśli masz stały dochód i dobrą historię, sprawdź najpierw oferty bankowe - często dostaniesz decyzję tego samego dnia, a zapłacisz dużo mniej.",
+    "Chwilówki porównasz w osobnej zakładce Chwilówki. Są szybkie, a pierwsza pożyczka bywa za darmo, ale kolejne zwykle kosztują znacznie więcej niż kredyt gotówkowy w banku. Jeśli masz stały dochód i dobrą historię, sprawdź najpierw oferty bankowe.",
   ],
   [
     "Ile kosztuje korzystanie z porównywarki?",
@@ -84,6 +84,9 @@ export default function Guide() {
             ))}
             <li>
               <Link href="/kredyt-hipoteczny">Kredyt hipoteczny - porównanie</Link>
+            </li>
+            <li>
+              <Link href="/chwilowki">Chwilówki - pierwsza za 0 zł</Link>
             </li>
           </ul>
         </div>

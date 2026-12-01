@@ -23,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "yearly" as const,
       priority: 0.3,
     })),
+    { url: `${SITE}/chwilowki`, changeFrequency: "daily" as const, priority: 0.9 },
     { url: `${SITE}/banki`, changeFrequency: "daily" as const, priority: 0.8 },
     ...(await getBanks()).map((b) => ({ url: `${SITE}/bank/${b.slug}`, changeFrequency: "daily" as const, priority: 0.85 })),
     { url: `${SITE}/blog`, changeFrequency: "weekly" as const, priority: 0.8 },

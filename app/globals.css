@@ -273,6 +273,10 @@ h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.1; }
 .rep { margin-top: 36px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-md); padding: 22px 24px; }
 .rep p { margin: 0; color: var(--muted); font-size: 14.5px; }
 
+.warn { background: var(--sand-soft); border: 1px solid #f6d2b2; border-radius: var(--r-md); padding: 14px 18px; margin-bottom: 18px; font-size: 15px; }
+.warn a { color: var(--pine-2); font-weight: 600; }
+.example ul { margin: 8px 0 0; padding-left: 18px; }
+
 /* ---------- strony banków ---------- */
 .bank-link { color: inherit; text-decoration: none; }
 .bank-link:hover { text-decoration: underline; text-underline-offset: 3px; color: var(--pine); }

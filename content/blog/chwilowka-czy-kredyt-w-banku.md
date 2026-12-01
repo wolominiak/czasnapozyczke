@@ -66,4 +66,4 @@ Chwilówka może kosztować za **jeden miesiąc dwa razy więcej** niż kredyt w
 
 ## Podsumowanie
 
-Chwilówka jest szybka i wygodna, ale zwykle znacznie droższa niż kredyt w banku. Jeśli masz stały dochód, zacznij od sprawdzenia ofert bankowych. W [porównywarce](/?kwota=3000&okres=12) zobaczysz, ile wyniesie rata za 3000 zł w poszczególnych bankach.
+Chwilówka jest szybka i wygodna, ale zwykle znacznie droższa niż kredyt w banku. Jeśli masz stały dochód, zacznij od sprawdzenia ofert bankowych. Jeśli jednak potrzebujesz pieniędzy tylko na kilka dni, sprawdź [chwilówki z pierwszą pożyczką za 0 zł](/chwilowki). W [porównywarce](/?kwota=3000&okres=12) zobaczysz, ile wyniesie rata za 3000 zł w poszczególnych bankach.

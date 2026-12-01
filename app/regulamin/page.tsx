@@ -18,13 +18,13 @@ export default function Page() {
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
       <p>
-        Serwis to bezpłatna porównywarka kredytów gotówkowych, konsolidacyjnych i hipotecznych oraz poradnik o
+        Serwis to bezpłatna porównywarka kredytów gotówkowych, konsolidacyjnych i hipotecznych, pożyczek pozabankowych (chwilówek) oraz poradnik o
         kredytach. Korzystanie z serwisu nie wymaga rejestracji ani podawania danych osobowych.
       </p>
 
       <h2>2. Czym jest, a czym nie jest serwis</h2>
       <ul>
-        <li>Serwis prezentuje oferty banków i instytucji finansowych oraz przykładowe wyliczenia rat i kosztów.</li>
+        <li>Serwis prezentuje oferty banków, instytucji pożyczkowych i innych instytucji finansowych oraz przykładowe wyliczenia rat i kosztów.</li>
         <li>
           <strong>Serwis nie udziela kredytów ani pożyczek</strong>, nie zawiera umów w imieniu kredytodawców i nie
           przyjmuje wniosków kredytowych. Wniosek składasz bezpośrednio na stronie banku lub partnera.

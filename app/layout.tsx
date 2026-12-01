@@ -43,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <nav className="desk">
               <Link href="/">Pożyczki</Link>
               <Link href="/kredyt-hipoteczny">Kredyt hipoteczny</Link>
+              <Link href="/chwilowki">Chwilówki</Link>
               <Link href="/banki">Banki</Link>
               <Link href="/blog">Poradnik</Link>
             </nav>
@@ -55,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div>
               <Logo />
               <p>
-                Niezależna porównywarka kredytów gotówkowych, konsolidacyjnych i hipotecznych. Nie udzielamy kredytów i nie
+                Niezależna porównywarka kredytów gotówkowych, konsolidacyjnych, hipotecznych i chwilówek. Nie udzielamy kredytów i nie
                 pośredniczymy w ich udzielaniu - pokazujemy oferty banków, a wniosek składasz bezpośrednio u nich.
               </p>
             </div>
