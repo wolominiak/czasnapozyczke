@@ -9,6 +9,7 @@ const LINKS: [string, string, string][] = [
   ["/?typ=konsolidacyjny", "Kredyty konsolidacyjne", "Połącz kilka rat w jedną"],
   ["/kredyt-hipoteczny", "Kredyt hipoteczny", "Rata, marża i RRSO w bankach"],
   ["/chwilowki", "Chwilówki", "Pierwsza pożyczka nawet za 0 zł"],
+  ["/pozyczki-ratalne", "Pożyczki ratalne", "Pozabankowe pożyczki na raty"],
   ["/banki", "Banki", "Wszystkie oferty wybranego banku"],
   ["/blog", "Poradnik", "Jak pożyczać mądrze"],
 ];

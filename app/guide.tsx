@@ -88,6 +88,9 @@ export default function Guide() {
             <li>
               <Link href="/chwilowki">Chwilówki - pierwsza za 0 zł</Link>
             </li>
+            <li>
+              <Link href="/pozyczki-ratalne">Pożyczki ratalne online</Link>
+            </li>
           </ul>
         </div>
       </section>

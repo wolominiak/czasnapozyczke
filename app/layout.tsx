@@ -73,6 +73,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <nav className="foot-links">
                 <Link href="/o-nas">O nas</Link>
                 <Link href="/jak-tworzymy-ranking">Jak tworzymy ranking</Link>
+                <Link href="/chwilowki">Chwilówki</Link>
+                <Link href="/pozyczki-ratalne">Pożyczki ratalne</Link>
                 <Link href="/banki">Banki</Link>
                 <Link href="/blog">Poradnik</Link>
                 <Link href="/kontakt">Kontakt</Link>

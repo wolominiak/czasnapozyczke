@@ -1,9 +1,13 @@
 import Filters from "./filters";
 import Offers from "./offers";
+import Link from "next/link";
+import { InstallmentCard } from "./pozyczki-ratalne/list";
+import { fitsInstallment, getInstallments } from "@/lib/sp-xml";
 import { getLoans, periodLabel, zl, type Query } from "@/lib/sp";
 
 export default async function Comparator({ q, title, lead }: { q: Query; title: React.ReactNode; lead: string }) {
-  const loans = await getLoans(q);
+  const [loans, installments] = await Promise.all([getLoans(q), getInstallments()]);
+  const nonBank = installments.filter((i) => fitsInstallment(i, q.amount, q.period)).slice(0, 3);
   const best = loans[0];
 
   return (
@@ -49,6 +53,20 @@ export default async function Comparator({ q, title, lead }: { q: Query; title: 
             </div>
           )}
           <Offers loans={loans} q={q} />
+          {nonBank.length > 0 && (
+            <div className="returning">
+              <h2>Pożyczki ratalne poza bankiem</h2>
+              <p>
+                Firmy pożyczkowe, które udzielą {zl(q.amount)} na {periodLabel(q.period)}. Zwykle mają wyższe RRSO niż
+                banki, ale prostszą procedurę. <Link href="/pozyczki-ratalne">Wszystkie pożyczki ratalne</Link>
+              </p>
+              <ol className="offers">
+                {nonBank.map((o) => (
+                  <InstallmentCard key={o.id} o={o} />
+                ))}
+              </ol>
+            </div>
+          )}
           <p className="fine">
             Wyliczenia pochodzą z aktualnych tabel banków i mają charakter
             informacyjny. Ostateczne warunki zależą od oceny zdolności kredytowej przez bank.

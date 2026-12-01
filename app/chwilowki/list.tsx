@@ -12,7 +12,7 @@ const PERIODS: [number, string][] = [
   [180, "6 mies."],
   [365, "12 mies."],
 ];
-const QUICK_ALL = [500, 1000, 1500, 2000, 3000, 4000, 5000];
+const QUICK_ALL = [500, 1000, 2000, 5000, 10000];
 const fmt = (n: number) => n.toLocaleString("pl-PL");
 
 function Card({ o, first, returning }: { o: Payday; first?: boolean; returning?: boolean }) {
@@ -21,22 +21,21 @@ function Card({ o, first, returning }: { o: Payday; first?: boolean; returning?:
       <div className="offer-head">
             <BankLogo src={o.logo} bank={o.lender} className="offer-logo" />
         <div className="offer-name">
-          <strong>{o.name}</strong>
-          {!o.name.toLowerCase().includes(o.lender.toLowerCase()) && <span>{o.lender}</span>}
+          <strong>{o.lender}</strong>
+          {o.name.toLowerCase() !== o.lender.toLowerCase() && <span>{o.name}</span>}
           {(o.firstFree || returning) && (
             <span className="tags">
-              {o.firstFree && <em>Pierwsza za 0 zł</em>}
+              {o.firstFree && <em>Pierwsza za 0 zł{o.freeMax ? ` do ${fmt(o.freeMax)} zł` : ""}</em>}
               {returning && <em className="muted">Dla stałych klientów do {fmt(o.amountMaxReturning)} zł</em>}
             </span>
           )}
         </div>
       </div>
       <dl className="offer-nums">
-        <div className="big">
+        <div>
           <dt>Kwota</dt>
           <dd>
-            {o.amountMin ? `${fmt(o.amountMin)} - ` : "do "}
-            {fmt(o.amountMax)} zł
+            {!o.amountMax ? "-" : `${o.amountMin ? `${fmt(o.amountMin)} - ` : "do "}${fmt(o.amountMax)} zł`}
           </dd>
         </div>
         <div>
@@ -44,12 +43,12 @@ function Card({ o, first, returning }: { o: Payday; first?: boolean; returning?:
           <dd>{o.periodLabel || "-"}</dd>
         </div>
         <div>
-          <dt>Spłata</dt>
-          <dd>{o.repayment ? o.repayment.charAt(0).toUpperCase() + o.repayment.slice(1) : "-"}</dd>
+          <dt>RRSO</dt>
+          <dd>{o.rrso ? `${o.rrso.toLocaleString("pl-PL")}%` : o.rrso === 0 && o.firstFree ? "0% (pierwsza)" : "na stronie firmy"}</dd>
         </div>
         <div>
-          <dt>BIK</dt>
-          <dd>{o.checksBik ? "sprawdza" : "nie sprawdza"}</dd>
+          <dt>Spłata</dt>
+          <dd>{o.repayment ? o.repayment.charAt(0).toUpperCase() + o.repayment.slice(1) : "-"}</dd>
         </div>
       </dl>
       <div className="offer-cta">
@@ -59,18 +58,21 @@ function Card({ o, first, returning }: { o: Payday; first?: boolean; returning?:
       </div>
       <ul className="offer-flags">
         <li className={o.firstFree ? "yes" : "no"}>pierwsza za darmo</li>
-        <li className={o.noIncomeProof ? "yes" : "no"}>bez zaświadczeń</li>
-        <li className={!o.checksBik ? "yes" : "no"}>bez sprawdzania BIK</li>
+        {o.noIncomeProof !== undefined && <li className={o.noIncomeProof ? "yes" : "no"}>bez zaświadczeń</li>}
+        {o.checksBik !== undefined && <li className={!o.checksBik ? "yes" : "no"}>bez sprawdzania BIK</li>}
         <li className={o.online ? "yes" : "no"}>przez internet</li>
       </ul>
-      {o.info.length > 0 && (
+      {(o.info.length > 0 || o.example) && (
         <details className="example">
-          <summary>Szczegóły oferty</summary>
-          <ul>
-            {o.info.map((l, k) => (
-              <li key={k}>{l}</li>
-            ))}
-          </ul>
+          <summary>{o.example ? "Szczegóły i przykład reprezentatywny" : "Szczegóły oferty"}</summary>
+          {o.info.length > 0 && (
+            <ul>
+              {o.info.map((l, k) => (
+                <li key={k}>{l}</li>
+              ))}
+            </ul>
+          )}
+          {o.example && <p>{o.example}</p>}
         </details>
       )}
     </li>
@@ -86,16 +88,16 @@ export default function PaydayList({ offers }: { offers: Payday[] }) {
   const [free, setFree] = useState(false);
   const [noBik, setNoBik] = useState(false);
 
-  const QUICK = QUICK_ALL.filter((v) => v <= maxAll).slice(0, 5);
+  const QUICK = QUICK_ALL.filter((v) => v <= maxAll);
   const [list, returning] = useMemo(() => {
     const base = offers.filter(
       (o) =>
         (!o.amountMin || amount >= o.amountMin) &&
         (!days || !o.periodMaxDays || o.periodMaxDays >= days) &&
-        (!noBik || !o.checksBik),
+        (!noBik || o.checksBik === false),
     );
     return [
-      base.filter((o) => (!o.amountMax || amount <= o.amountMax) && (!free || o.firstFree)),
+      base.filter((o) => (!o.amountMax || amount <= o.amountMax) && (!free || (o.firstFree && (!o.freeMax || amount <= o.freeMax)))),
       base.filter((o) => o.amountMax && amount > o.amountMax && amount <= o.amountMaxReturning),
     ];
   }, [offers, amount, days, free, noBik]);
@@ -125,7 +127,7 @@ export default function PaydayList({ offers }: { offers: Payday[] }) {
                 <b>Pierwsza pożyczka za 0 zł</b> - zaznaczamy oferty bez kosztów dla nowych klientów.
               </li>
               <li>
-                <b>Widzisz, kto sprawdza BIK</b> i kto nie wymaga zaświadczeń o dochodach.
+                <b>RRSO i przykład reprezentatywny</b> przy każdej ofercie, w której pożyczkodawca je podaje.
               </li>
               <li>
                 <b>Bez rejestracji.</b> Wniosek składasz bezpośrednio u pożyczkodawcy.
@@ -212,7 +214,7 @@ export default function PaydayList({ offers }: { offers: Payday[] }) {
                 {returning.length ? `Nikt nie pożyczy ${fmt(amount)} zł nowemu klientowi.` : "Brak ofert dla tych ustawień."}
               </strong>
               <p>
-                Przy pierwszej pożyczce firmy zwykle mają niższy limit, najczęściej do 1000-1600 zł. Na wyższą kwotę
+                Przy pierwszej pożyczce firmy często mają niższy limit. Na wyższą kwotę
                 sprawdź <a href={`/?kwota=${Math.max(1000, amount)}&okres=12`}>kredyt gotówkowy w banku</a> - rozłożysz go na
                 raty i zwykle zapłacisz mniej.
               </p>

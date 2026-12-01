@@ -2,6 +2,8 @@
 // Klucz jest przypisany do domeny, dlatego zawsze wysyłamy host czasnapozyczke.pl
 const CL_URL = "https://www.comperialead.pl/apicl/";
 
+import { getSpPayday } from "./sp-xml";
+
 export async function comperiaRaw(params: Record<string, string>, revalidate = 3600): Promise<{ status: number; text: string }> {
   const key = process.env.COMPERIA_API_KEY;
   if (!key) return { status: 0, text: "Brak COMPERIA_API_KEY" };
@@ -60,11 +62,15 @@ export type Payday = {
   periodMaxDays: number; // 0 = brak danych
   periodLabel: string;
   repayment: string;
-  noIncomeProof: boolean;
-  checksBik: boolean;
+  noIncomeProof?: boolean; // brak = nie wiadomo
+  checksBik?: boolean; // brak = nie wiadomo
   firstFree: boolean;
   online: boolean;
   info: string[];
+  rrso?: number;
+  example?: string;
+  freeMax?: number;
+  source: "comperia" | "sp";
 };
 
 const n = (v?: string) => {
@@ -124,6 +130,17 @@ function returningLimit(info: string[], max: number): number {
 const HIDDEN = /comperia doradca/i;
 
 export async function getPaydayLoans(): Promise<Payday[]> {
+  const [cl, sp] = await Promise.all([getComperiaPayday(), getSpPayday()]);
+  // ta sama firma w obu programach - zostawiamy wersję z System Partnerski (ma RRSO i przykład reprezentatywny)
+  const key = (l: string) => l.toLowerCase().replace(/\.pl$|\s+s\.?a\.?$/g, "").replace(/[^a-z0-9ąćęłńóśźż]/g, "");
+  const spKeys = new Set(sp.map((o) => key(o.lender)));
+  const all = [...sp, ...cl.filter((o) => !spKeys.has(key(o.lender)))];
+  return all.sort(
+    (a, b) => Number(b.firstFree) - Number(a.firstFree) || (b.freeMax ?? 0) - (a.freeMax ?? 0) || b.amountMax - a.amountMax,
+  );
+}
+
+async function getComperiaPayday(): Promise<Payday[]> {
   let raw: RawPayday[] = [];
   if (process.env.COMPERIA_API_KEY) {
     const r = await comperiaRaw({ polecenie: "wyniki", produkt: "chw", ilosc: "100", strona: "1" });
@@ -164,10 +181,10 @@ export async function getPaydayLoans(): Promise<Payday[]> {
       firstFree: /za darmo|za 0 ?zł|bez żadnych (dodatkowych )?opłat|0 ?zł kosztów|darmow/i.test(all),
       online: /elektron|online|internet/i.test(r.kanal_sprzedazy ?? ""),
       info,
+      source: "comperia",
     });
   }
-  // najpierw pierwsza pożyczka za darmo, potem najwyższa kwota
-  return out.sort((a, b) => Number(b.firstFree) - Number(a.firstFree) || b.amountMax - a.amountMax);
+  return out;
 }
 
 const MOCK: RawPayday[] = [
