@@ -41,7 +41,7 @@ export function InstallmentCard({ o, first }: { o: Installment; first?: boolean 
         </div>
       </dl>
       <div className="offer-cta">
-        <a className="btn" href={o.link} target="_blank" rel="nofollow sponsored noopener">
+        <a className="btn" href={`/go/raty/${o.slug}`} target="_blank" rel="nofollow sponsored noopener">
           Złóż wniosek
         </a>
       </div>

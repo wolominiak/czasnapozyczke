@@ -52,7 +52,7 @@ function Card({ o, first, returning }: { o: Payday; first?: boolean; returning?:
         </div>
       </dl>
       <div className="offer-cta">
-        <a className="btn" href={o.link} target="_blank" rel="nofollow sponsored noopener">
+        <a className="btn" href={`/go/chwilowka/${o.slug}`} target="_blank" rel="nofollow sponsored noopener">
           Weź pożyczkę
         </a>
       </div>

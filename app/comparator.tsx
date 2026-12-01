@@ -7,7 +7,7 @@ import { getLoans, periodLabel, zl, type Query } from "@/lib/sp";
 
 export default async function Comparator({ q, title, lead }: { q: Query; title: React.ReactNode; lead: string }) {
   const [loans, installments] = await Promise.all([getLoans(q), getInstallments()]);
-  const nonBank = installments.filter((i) => fitsInstallment(i, q.amount, q.period)).slice(0, 3);
+  const nonBank = installments.filter((i) => fitsInstallment(i, q.amount, q.period)).slice(0, 3).map((i) => ({ ...i, link: "" }));
   const best = loans[0];
 
   return (

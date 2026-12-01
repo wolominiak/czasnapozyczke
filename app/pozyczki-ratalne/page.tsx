@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const offers = await getInstallments();
+  const offers = (await getInstallments()).map((o) => ({ ...o, link: "" }));
   return (
     <main>
       <InstallmentList offers={offers} />

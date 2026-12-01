@@ -35,7 +35,8 @@ const FAQ: [string, string][] = [
 ];
 
 export default async function PaydayPage() {
-  const offers = await getPaydayLoans();
+  // linków partnerskich nie wysyłamy do przeglądarki - przycisk idzie przez /go/chwilowka/...
+  const offers = (await getPaydayLoans()).map((o) => ({ ...o, link: "" }));
   const faqLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
