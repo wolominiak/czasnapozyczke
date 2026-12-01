@@ -55,6 +55,7 @@ export type Payday = {
   link: string;
   amountMin: number;
   amountMax: number;
+  amountMaxReturning: number; // limit dla stałych klientów, jeśli podany w opisie
   periodMinDays: number;
   periodMaxDays: number; // 0 = brak danych
   periodLabel: string;
@@ -106,6 +107,19 @@ const slug = (s: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 
+// "kolejne wnioski do 4 000 zł", "dla stałych klientów do 4000 zł", "od drugiej pożyczki: 3500 zł"
+function returningLimit(info: string[], max: number): number {
+  let best = 0;
+  for (const l of info) {
+    if (!/kolejn|stał|drugiej|następn|powraca/i.test(l)) continue;
+    for (const m of l.matchAll(/(\d{1,3}(?:[\s.]\d{3})+|\d{3,6})\s*zł/gi)) {
+      const v = parseInt(m[1].replace(/[\s.]/g, ""), 10);
+      if (v > best) best = v;
+    }
+  }
+  return best > max ? best : 0;
+}
+
 // wpisy techniczne Comperii (formularze doradcy), a nie oferty pożyczkodawców
 const HIDDEN = /comperia doradca/i;
 
@@ -140,6 +154,7 @@ export async function getPaydayLoans(): Promise<Payday[]> {
       link: r.link,
       amountMin: n(r.kwota_min),
       amountMax: n(r.kwota_max),
+      amountMaxReturning: returningLimit(info, n(r.kwota_max)),
       periodMinDays: toDays(r.okres_min),
       periodMaxDays: toDays(r.okres_max),
       periodLabel: [r.okres_min, r.okres_max].filter(Boolean).join(" - "),

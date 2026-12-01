@@ -12,29 +12,93 @@ const PERIODS: [number, string][] = [
   [180, "6 mies."],
   [365, "12 mies."],
 ];
-const QUICK = [500, 1000, 2000, 3000, 5000];
+const QUICK_ALL = [500, 1000, 1500, 2000, 3000, 4000, 5000];
 const fmt = (n: number) => n.toLocaleString("pl-PL");
 
+function Card({ o, first, returning }: { o: Payday; first?: boolean; returning?: boolean }) {
+  return (
+    <li className={`offer ${first ? "first" : ""}`}>
+      <div className="offer-head">
+            <BankLogo src={o.logo} bank={o.lender} className="offer-logo" />
+        <div className="offer-name">
+          <strong>{o.name}</strong>
+          {!o.name.toLowerCase().includes(o.lender.toLowerCase()) && <span>{o.lender}</span>}
+          {(o.firstFree || returning) && (
+            <span className="tags">
+              {o.firstFree && <em>Pierwsza za 0 zł</em>}
+              {returning && <em className="muted">Dla stałych klientów do {fmt(o.amountMaxReturning)} zł</em>}
+            </span>
+          )}
+        </div>
+      </div>
+      <dl className="offer-nums">
+        <div className="big">
+          <dt>Kwota</dt>
+          <dd>
+            {o.amountMin ? `${fmt(o.amountMin)} - ` : "do "}
+            {fmt(o.amountMax)} zł
+          </dd>
+        </div>
+        <div>
+          <dt>Okres</dt>
+          <dd>{o.periodLabel || "-"}</dd>
+        </div>
+        <div>
+          <dt>Spłata</dt>
+          <dd>{o.repayment ? o.repayment.charAt(0).toUpperCase() + o.repayment.slice(1) : "-"}</dd>
+        </div>
+        <div>
+          <dt>BIK</dt>
+          <dd>{o.checksBik ? "sprawdza" : "nie sprawdza"}</dd>
+        </div>
+      </dl>
+      <div className="offer-cta">
+        <a className="btn" href={o.link} target="_blank" rel="nofollow sponsored noopener">
+          Weź pożyczkę
+        </a>
+      </div>
+      <ul className="offer-flags">
+        <li className={o.firstFree ? "yes" : "no"}>pierwsza za darmo</li>
+        <li className={o.noIncomeProof ? "yes" : "no"}>bez zaświadczeń</li>
+        <li className={!o.checksBik ? "yes" : "no"}>bez sprawdzania BIK</li>
+        <li className={o.online ? "yes" : "no"}>przez internet</li>
+      </ul>
+      {o.info.length > 0 && (
+        <details className="example">
+          <summary>Szczegóły oferty</summary>
+          <ul>
+            {o.info.map((l, k) => (
+              <li key={k}>{l}</li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </li>
+  );
+}
+
 export default function PaydayList({ offers }: { offers: Payday[] }) {
-  const maxAll = Math.max(5000, ...offers.map((o) => o.amountMax));
+  const top = Math.max(0, ...offers.map((o) => Math.max(o.amountMax, o.amountMaxReturning)));
+  const maxAll = top >= 1000 ? Math.ceil(top / 500) * 500 : 5000;
   const [amount, setAmount] = useState(1000);
   const [text, setText] = useState(fmt(1000));
   const [days, setDays] = useState(0);
   const [free, setFree] = useState(false);
   const [noBik, setNoBik] = useState(false);
 
-  const list = useMemo(
-    () =>
-      offers.filter(
-        (o) =>
-          (!o.amountMin || amount >= o.amountMin) &&
-          (!o.amountMax || amount <= o.amountMax) &&
-          (!days || !o.periodMaxDays || o.periodMaxDays >= days) &&
-          (!free || o.firstFree) &&
-          (!noBik || !o.checksBik),
-      ),
-    [offers, amount, days, free, noBik],
-  );
+  const QUICK = QUICK_ALL.filter((v) => v <= maxAll).slice(0, 5);
+  const [list, returning] = useMemo(() => {
+    const base = offers.filter(
+      (o) =>
+        (!o.amountMin || amount >= o.amountMin) &&
+        (!days || !o.periodMaxDays || o.periodMaxDays >= days) &&
+        (!noBik || !o.checksBik),
+    );
+    return [
+      base.filter((o) => (!o.amountMax || amount <= o.amountMax) && (!free || o.firstFree)),
+      base.filter((o) => o.amountMax && amount > o.amountMax && amount <= o.amountMaxReturning),
+    ];
+  }, [offers, amount, days, free, noBik]);
 
   function commit() {
     const v = parseInt(text.replace(/\D/g, ""), 10);
@@ -125,6 +189,7 @@ export default function PaydayList({ offers }: { offers: Payday[] }) {
               </div>
               <div className="calc-foot" aria-live="polite">
                 {list.length} {list.length === 1 ? "oferta" : list.length % 10 >= 2 && list.length % 10 <= 4 && (list.length % 100 < 12 || list.length % 100 > 14) ? "oferty" : "ofert"} dla {fmt(amount)} zł
+                {returning.length > 0 ? ` (+${returning.length} dla stałych klientów)` : ""}
                 <a href="#oferty" className="calc-go">Pokaż oferty</a>
               </div>
             </form>
@@ -143,71 +208,35 @@ export default function PaydayList({ offers }: { offers: Payday[] }) {
 
           {list.length === 0 ? (
             <div className="empty">
-              <strong>Brak ofert dla tych ustawień.</strong>
-              <p>Zmień kwotę albo okres lub wyłącz filtry. Przy pierwszej pożyczce firmy często mają niższy limit kwoty.</p>
+              <strong>
+                {returning.length ? `Nikt nie pożyczy ${fmt(amount)} zł nowemu klientowi.` : "Brak ofert dla tych ustawień."}
+              </strong>
+              <p>
+                Przy pierwszej pożyczce firmy zwykle mają niższy limit, najczęściej do 1000-1600 zł. Na wyższą kwotę
+                sprawdź <a href={`/?kwota=${Math.max(1000, amount)}&okres=12`}>kredyt gotówkowy w banku</a> - rozłożysz go na
+                raty i zwykle zapłacisz mniej.
+              </p>
             </div>
           ) : (
             <ol className="offers">
               {list.map((o, i) => (
-                <li key={o.id} className={`offer ${i === 0 ? "first" : ""}`}>
-                  <div className="offer-head">
-                    <span className="rank num">{String(i + 1).padStart(2, "0")}</span>
-                    <BankLogo src={o.logo} bank={o.lender} className="offer-logo" />
-                    <div className="offer-name">
-                      <strong>{o.name}</strong>
-                      {!o.name.toLowerCase().includes(o.lender.toLowerCase()) && <span>{o.lender}</span>}
-                      {o.firstFree && (
-                        <span className="tags">
-                          <em>Pierwsza za 0 zł</em>
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                  <dl className="offer-nums">
-                    <div className="big">
-                      <dt>Kwota</dt>
-                      <dd>
-                        {o.amountMin ? `${fmt(o.amountMin)} - ` : "do "}
-                        {fmt(o.amountMax)} zł
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Okres</dt>
-                      <dd>{o.periodLabel || "-"}</dd>
-                    </div>
-                    <div>
-                      <dt>Spłata</dt>
-                      <dd>{o.repayment ? o.repayment.charAt(0).toUpperCase() + o.repayment.slice(1) : "-"}</dd>
-                    </div>
-                    <div>
-                      <dt>BIK</dt>
-                      <dd>{o.checksBik ? "sprawdza" : "nie sprawdza"}</dd>
-                    </div>
-                  </dl>
-                  <div className="offer-cta">
-                    <a className="btn" href={o.link} target="_blank" rel="nofollow sponsored noopener">
-                      Weź pożyczkę
-                    </a>
-                  </div>
-                  <ul className="offer-flags">
-                    <li className={o.firstFree ? "yes" : "no"}>pierwsza za darmo</li>
-                    <li className={o.noIncomeProof ? "yes" : "no"}>bez zaświadczeń</li>
-                    <li className={!o.checksBik ? "yes" : "no"}>bez sprawdzania BIK</li>
-                    <li className={o.online ? "yes" : "no"}>przez internet</li>
-                  </ul>
-                  {o.info.length > 0 && (
-                    <details className="example">
-                      <summary>Szczegóły oferty</summary>
-                      <ul>
-                        {o.info.map((l, k) => (
-                          <li key={k}>{l}</li>
-                        ))}
-                      </ul>
-                    </details>
-                  )}
-                </li>
+                <Card key={o.id} o={o} first={i === 0} />
               ))}
             </ol>
+          )}
+          {returning.length > 0 && (
+            <div className="returning">
+              <h2>Dla stałych klientów</h2>
+              <p>
+                Te firmy pożyczą {fmt(amount)} zł dopiero przy kolejnej pożyczce, po terminowej spłacie pierwszej. Nowy
+                klient dostanie u nich mniej.
+              </p>
+              <ol className="offers">
+                {returning.map((o) => (
+                  <Card key={o.id} o={o} returning />
+                ))}
+              </ol>
+            </div>
           )}
           <p className="fine">
             Dane o ofertach pochodzą od partnerów finansowych i są odświeżane automatycznie. Koszt pożyczki, RRSO i
